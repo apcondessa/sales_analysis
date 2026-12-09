@@ -7,7 +7,9 @@ Projeto de estudo de análise exploratória: um app em **Streamlit** que recebe 
 - Prévia, informações gerais (`df.info()`), estatísticas descritivas e contagem de nulos
 - Receita por linha (`quantidade × preço`)
 - **KPIs:** produto mais vendido (em unidades) e produto com maior receita
-- **Gráficos:** unidades vendidas por mês e top 5 produtos
+- **Gráficos:** unidades vendidas por mês e receita por produto
+
+Gráficos salvos no repositório:
 
 | Vendas por mês | Top 5 produtos |
 |---|---|
@@ -39,8 +41,8 @@ No app, envie o arquivo `vendas.csv` pelo campo de upload.
 sales_analysis/
 ├── analise.py          # App Streamlit
 ├── vendas.csv          # Base sintética
-├── vendas_por_mes.png  # Gráfico gerado
-├── top5_produtos.png   # Gráfico gerado
+├── vendas_por_mes.png  # Gráfico de vendas por mês
+├── top5_produtos.png   # Gráfico dos 5 produtos mais vendidos
 ├── relatorio.html      # Modelo de relatório em HTML
 └── requirements.txt
 ```
