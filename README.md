@@ -1,111 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Sales CSV Analysis</title>
-</head>
+# 📊 Dashboard de Vendas (Python + Streamlit)
 
-<body>
+Projeto de estudo de análise exploratória: um app em **Streamlit** que recebe um CSV de vendas e mostra prévia dos dados, estatísticas descritivas, valores nulos, KPIs e gráficos.
 
-<h1>Sales Data Analysis</h1>
+## O que o app mostra
 
-<p>
-This project analyzes a synthetic sales dataset stored in analise.csv.
-The purpose is to practice data loading, cleaning, aggregation, and basic exploratory data analysis using Python.
-</p>
+- Prévia, informações gerais (`df.info()`), estatísticas descritivas e contagem de nulos
+- Receita por linha (`quantidade × preço`)
+- **KPIs:** produto mais vendido (em unidades) e produto com maior receita
+- **Gráficos:** unidades vendidas por mês e receita por produto
 
-<hr>
+Gráficos salvos no repositório:
 
-<h2>Dataset Columns</h2>
+| Vendas por mês | Top 5 produtos |
+|---|---|
+| ![Vendas por mês](vendas_por_mes.png) | ![Top 5 produtos](top5_produtos.png) |
 
-<ul>
-<li>dados: transaction date</li>
-<li>produto: product name</li>
-<li>quantidade: units sold</li>
-<li>preço: unit price</li>
-</ul>
+## Base de dados
 
-<hr>
+`vendas.csv`: base **sintética** com 19 vendas, criada para praticar. Colunas:
 
-<h2>Objectives</h2>
+| Coluna | Descrição |
+|---|---|
+| `dados` | Data da venda |
+| `produto` | Nome do produto |
+| `quantidade` | Unidades vendidas |
+| `preço` | Preço unitário |
 
-<ul>
-<li>Calculate total revenue</li>
-<li>Identify top selling products</li>
-<li>Analyze sales over time</li>
-<li>Compute average ticket value</li>
-</ul>
+## Como executar
 
-<hr>
+```bash
+pip install -r requirements.txt
+streamlit run analise.py
+```
 
-<h2>Tech Stack</h2>
+No app, envie o arquivo `vendas.csv` pelo campo de upload.
 
-<ul>
-<li>Python</li>
-<li>Pandas</li>
-<li>Matplotlib (optional)</li>
-<li>Jupyter Notebook or VS Code</li>
-</ul>
+## Estrutura
 
-<hr>
+```
+sales_analysis/
+├── analise.py          # App Streamlit
+├── vendas.csv          # Base sintética
+├── vendas_por_mes.png  # Gráfico de vendas por mês
+├── top5_produtos.png   # Gráfico dos 5 produtos mais vendidos
+├── relatorio.html      # Modelo de relatório em HTML
+└── requirements.txt
+```
 
-<h2>Load the CSV</h2>
+**Tecnologias:** Python · pandas · Matplotlib · Streamlit
 
-<pre>
-import pandas as pd
+---
 
-df = pd.read_csv("analise.csv")
-df["dados"] = pd.to_datetime(df["dados"])
-
-print(df.head())
-</pre>
-
-<hr>
-
-<h2>Key Metrics</h2>
-
-<ul>
-<li>Revenue = quantity * price</li>
-<li>Revenue by product</li>
-<li>Daily sales volume</li>
-<li>Average order value</li>
-</ul>
-
-<hr>
-
-<h2>Example Aggregation</h2>
-
-<pre>
-df["revenue"] = df["quantidade"] * df["preço"]
-
-result = df.groupby("produto")["revenue"].sum()
-
-print(result)
-</pre>
-
-<hr>
-
-<h2>Notes</h2>
-
-<ul>
-<li>Dataset is synthetic</li>
-<li>No real business data</li>
-<li>Educational project</li>
-<li>Focused on EDA fundamentals</li>
-</ul>
-
-<hr>
-
-<h2>Next Steps</h2>
-
-<ul>
-<li>Add visualizations</li>
-<li>Create dashboards</li>
-<li>Perform time series analysis</li>
-<li>Export KPIs</li>
-</ul>
-
-</body>
-</html>
-
-
+Feito por **Ana Paula Machado Condessa** · [LinkedIn](https://www.linkedin.com/in/anapaulacondessa/) · [GitHub](https://github.com/apcondessa)
